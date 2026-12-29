@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ExternalLink, Menu, X } from 'lucide-react';
-import { RELEASES_LATEST_URL, REPO_URL } from '../constants';
+import {
+  BUG_REPORT_FORM_URL,
+  BUG_REPORT_GITHUB_URL,
+  RELEASES_LATEST_URL,
+  REPO_URL,
+} from '../constants';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -193,6 +198,25 @@ export function Layout() {
                   className="text-text-muted transition-colors hover:text-accent-cyan"
                 >
                   Source Code (MIT)
+                </a>
+              </div>
+              <div className="flex flex-col gap-2">
+                <span className="font-semibold uppercase tracking-wider text-text-dim">Support</span>
+                <a
+                  href={BUG_REPORT_GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-muted transition-colors hover:text-accent-cyan"
+                >
+                  Report a Bug (GitHub)
+                </a>
+                <a
+                  href={BUG_REPORT_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-muted transition-colors hover:text-accent-cyan"
+                >
+                  Quick Report (No GitHub)
                 </a>
               </div>
             </div>

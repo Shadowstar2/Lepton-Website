@@ -4,6 +4,8 @@ export const RELEASES_URL = 'https://github.com/Shadowstar2/Lepton-Launcher/rele
 export const SHA256SUMS_URL =
   'https://github.com/Shadowstar2/Lepton-Launcher/releases/latest/download/SHA256SUMS.txt';
 export const ISSUES_URL = 'https://github.com/Shadowstar2/Lepton-Launcher/issues';
+export const BUG_REPORT_GITHUB_URL = 'https://github.com/Shadowstar2/Lepton-Launcher/issues/new';
+export const BUG_REPORT_FORM_URL = 'https://forms.gle/dPwWxhywyLy1GpL87';
 export const LICENSE_URL = 'https://github.com/Shadowstar2/Lepton-Launcher/blob/main/LICENSE';
 export const ASSETS_LICENSE_URL = 'https://github.com/Shadowstar2/Lepton-Launcher/blob/main/assets/LICENSE';
 export const APPID_REVIEW_URL = 'https://aka.ms/mce-reviewappid';
