@@ -8,6 +8,7 @@ import {
   LICENSE_URL,
   RELEASES_LATEST_URL,
   REPO_URL,
+  SHA256SUMS_URL,
 } from '../constants';
 
 export function TermsPage() {
@@ -53,7 +54,15 @@ export function TermsPage() {
         <p>
           Lepton Launcher stores authentication session tokens locally using OS-level encrypted
           storage and verifies curated Modrinth downloads using published SHA-1/SHA-512 checksums.
-          Official release installers are distributed exclusively via{' '}
+          Official release archives (containing the native{' '}
+          <code className="rounded bg-input px-1.5 py-0.5 font-mono text-xs text-text-primary">
+            lepton-launcher
+          </code>{' '}
+          and{' '}
+          <code className="rounded bg-input px-1.5 py-0.5 font-mono text-xs text-text-primary">
+            lepton-daemon
+          </code>{' '}
+          binaries for Windows, Linux, and macOS) are distributed exclusively via{' '}
           <a
             href={RELEASES_LATEST_URL}
             target="_blank"
@@ -62,14 +71,23 @@ export function TermsPage() {
           >
             GitHub Releases
           </a>{' '}
-          with SHA-256 checksums for verification.
+          with SHA-256 checksums (
+          <a
+            href={SHA256SUMS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs text-accent-cyan hover:underline"
+          >
+            SHA256SUMS.txt
+          </a>
+          ) for verification.
         </p>
         <p>
           The application has not undergone an independent security audit, and we make no guarantee
           that it meets your organization&apos;s security, compliance, or production requirements.
           Third-party mods, shaders, resource packs, and any local files you import are created and
           maintained by their respective authors. You are responsible for reviewing and evaluating
-          third-party content and verifying downloaded installers before running them.
+          third-party content and verifying downloaded release archives before running them.
         </p>
       </DocSection>
 

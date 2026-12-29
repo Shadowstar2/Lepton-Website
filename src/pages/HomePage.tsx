@@ -1,19 +1,26 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Cpu,
   Download,
   ExternalLink,
+  FileCheck2,
+  Laptop,
   Layers,
+  Monitor,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
 import {
   CURATED_MODS,
   LAUNCHER_VERSION,
+  PLATFORM_DOWNLOADS,
   RELEASES_LATEST_URL,
   RELEASES_URL,
   REPO_URL,
+  SHA256SUMS_URL,
+  type PlatformId,
 } from '../constants';
 
 const FEATURES = [
@@ -58,7 +65,27 @@ const METRICS = [
   { value: 'MIT', label: 'Open-source codebase license' },
 ];
 
+function detectPlatform(): PlatformId {
+  if (typeof navigator === 'undefined') return 'windows-x64';
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.includes('linux') && !ua.includes('android')) return 'linux-x64';
+  if (ua.includes('mac os x') || ua.includes('macintosh')) {
+    return ua.includes('intel') && !ua.includes('arm') ? 'macos-x64' : 'macos-arm64';
+  }
+  return 'windows-x64';
+}
+
+function PlatformIcon({ id, className }: { id: PlatformId; className?: string }) {
+  if (id === 'linux-x64') return <Terminal className={className} />;
+  if (id === 'macos-arm64' || id === 'macos-x64') return <Laptop className={className} />;
+  return <Monitor className={className} />;
+}
+
 export function HomePage() {
+  const recommendedId = useMemo(() => detectPlatform(), []);
+  const primaryPlatform =
+    PLATFORM_DOWNLOADS.find((p) => p.id === recommendedId) ?? PLATFORM_DOWNLOADS[0];
+
   return (
     <div className="relative overflow-x-clip">
       <div
@@ -92,7 +119,7 @@ export function HomePage() {
           <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
           <span className="font-mono text-text-primary">{LAUNCHER_VERSION}</span>
           <span className="text-text-dim">·</span>
-          <span>Minecraft: Java Edition (Fabric)</span>
+          <span>Windows · Linux · macOS</span>
         </div>
 
         <h1 className="text-4xl font-bold tracking-tight text-text-bright sm:text-5xl md:text-6xl">
@@ -105,13 +132,13 @@ export function HomePage() {
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={RELEASES_LATEST_URL}
+            href={primaryPlatform.href}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-cyan px-6 py-3 text-sm font-semibold text-[#0B1117] transition-colors hover:bg-[#5CC9FA] sm:w-auto"
           >
             <Download className="h-4 w-4" />
-            Download for Windows
+            Download for {primaryPlatform.label} ({primaryPlatform.arch})
           </a>
 
           <a
@@ -126,23 +153,26 @@ export function HomePage() {
         </div>
 
         <p className="mt-4 text-xs text-text-dim">
-          Distributed exclusively via GitHub Releases.{' '}
+          <a href="#downloads" className="text-text-muted transition-colors hover:text-text-bright hover:underline">
+            All platforms
+          </a>
+          <span className="mx-1.5">·</span>
+          <a
+            href={SHA256SUMS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-accent-cyan transition-colors hover:underline"
+          >
+            SHA256SUMS.txt
+          </a>
+          <span className="mx-1.5">·</span>
           <a
             href={RELEASES_LATEST_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent-cyan transition-colors hover:underline"
-          >
-            SHA-256 checksums &amp; release notes
-          </a>
-          <span className="mx-1.5">·</span>
-          <a
-            href={RELEASES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-text-muted transition-colors hover:text-text-bright hover:underline"
           >
-            All releases
+            Latest release notes
           </a>
         </p>
 
@@ -162,6 +192,110 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Cross-Platform Downloads */}
+      <section id="downloads" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-8 sm:px-6 sm:py-12">
+        <div className="rounded-xl border border-border-subtle bg-card p-6 sm:p-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-text-bright">Downloads</h2>
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-text-muted">
+                Each release archive bundles the native{' '}
+                <code className="rounded bg-input px-1.5 py-0.5 font-mono text-xs text-text-primary">
+                  lepton-launcher
+                </code>{' '}
+                and{' '}
+                <code className="rounded bg-input px-1.5 py-0.5 font-mono text-xs text-text-primary">
+                  lepton-daemon
+                </code>{' '}
+                binaries—no bundled binaries are stored in this website repository.
+              </p>
+            </div>
+            <span className="inline-flex w-fit shrink-0 items-center rounded-lg border border-accent-cyan/40 bg-[#102838] px-2.5 py-1 text-xs font-medium text-accent-cyan">
+              GitHub Releases · Latest
+            </span>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {PLATFORM_DOWNLOADS.map((platform) => {
+              const isPrimary = platform.id === primaryPlatform.id;
+              return (
+                <a
+                  key={platform.id}
+                  href={platform.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group flex flex-col justify-between rounded-xl border p-4 transition-colors ${
+                    isPrimary
+                      ? 'border-accent-cyan/60 bg-[#10202C] hover:border-accent-cyan'
+                      : 'border-border-subtle bg-row hover:border-accent-cyan/60 hover:bg-hover'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <PlatformIcon
+                        id={platform.id}
+                        className={`h-5 w-5 ${isPrimary ? 'text-accent-cyan' : 'text-text-muted group-hover:text-accent-cyan'}`}
+                      />
+                      <span className="rounded-md border border-border-subtle bg-input px-1.5 py-0.5 font-mono text-[10px] text-text-dim">
+                        {platform.format}
+                      </span>
+                    </div>
+                    <div className="mt-3 text-sm font-semibold text-text-bright">
+                      {platform.label}
+                    </div>
+                    <div className="text-xs text-text-muted">{platform.arch}</div>
+                    <div className="mt-2 truncate font-mono text-[11px] text-text-dim" title={platform.archivePattern}>
+                      {platform.archivePattern}
+                    </div>
+                  </div>
+
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent-cyan">
+                    <Download className="h-3.5 w-3.5" />
+                    <span>{isPrimary ? 'Recommended' : 'Download'}</span>
+                    <ExternalLink className="ml-auto h-3 w-3 text-text-dim transition-colors group-hover:text-accent-cyan" />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href={SHA256SUMS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-accent-cyan transition-colors hover:underline"
+              >
+                <FileCheck2 className="h-3.5 w-3.5" />
+                SHA256SUMS.txt
+              </a>
+              <a
+                href={RELEASES_LATEST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-text-muted transition-colors hover:text-text-bright hover:underline"
+              >
+                GitHub Releases (latest)
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={RELEASES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-dim transition-colors hover:text-text-primary hover:underline"
+              >
+                All releases
+              </a>
+            </div>
+            <span className="text-text-dim">
+              Keep <code className="font-mono text-text-muted">lepton-daemon</code> beside{' '}
+              <code className="font-mono text-text-muted">lepton-launcher</code>
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* Feature Highlights */}
       <section className="mx-auto max-w-5xl px-5 py-12 sm:px-6 sm:py-16">
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -174,7 +308,7 @@ export function HomePage() {
             </p>
           </div>
           <span className="inline-flex w-fit items-center rounded-lg border border-border-subtle bg-card px-2.5 py-1 font-mono text-xs text-text-dim">
-            Windows &amp; macOS · Linux compatible
+            Windows · Linux · macOS (arm64 &amp; x64)
           </span>
         </div>
 

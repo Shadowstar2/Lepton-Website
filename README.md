@@ -32,6 +32,6 @@ npm run preview
 
 ## Asset & Binary Policy
 
-- No `.exe` installers are bundled in this repository; downloads link directly to [GitHub Releases](https://github.com/Shadowstar2/Lepton-Launcher/releases/latest).
+- No prebuilt binaries or release archives are bundled in this repository; downloads link directly to [GitHub Releases](https://github.com/Shadowstar2/Lepton-Launcher/releases/latest) (Windows x64, Linux x64, macOS Apple Silicon & Intel, plus `SHA256SUMS.txt`). Each archive contains the native `lepton-launcher` and `lepton-daemon` binaries.
 - `public/icon.png` is copied into this repo so builds are completely standalone.
 - Source code of Lepton Launcher is MIT-licensed; the **Lepton Launcher** name, logos, icons, and official Microsoft Entra Client ID (`1ddd72bd-4e17-44cc-b5e2-c7e4a56c70e6`) are **All Rights Reserved**.

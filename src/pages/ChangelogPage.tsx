@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { DocumentShell } from '../components/DocumentShell';
-import { RELEASES_LATEST_URL, RELEASES_URL } from '../constants';
+import { RELEASES_LATEST_URL, RELEASES_URL, SHA256SUMS_URL } from '../constants';
 
 interface ChangelogEntry {
   title: string;
@@ -76,8 +76,17 @@ export function ChangelogPage() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 rounded-lg border border-accent-cyan/40 bg-[#102838] px-3.5 py-2 text-xs font-medium text-accent-cyan transition-colors hover:border-accent-cyan hover:text-text-bright"
         >
-          Latest release &amp; SHA-256 checksums
+          Latest release notes
           <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+        <a
+          href={SHA256SUMS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-border-button bg-hover px-3.5 py-2 font-mono text-xs font-medium text-text-primary transition-colors hover:border-accent-cyan hover:text-text-bright"
+        >
+          SHA256SUMS.txt
+          <ExternalLink className="h-3.5 w-3.5 text-text-dim" />
         </a>
         <a
           href={RELEASES_URL}
