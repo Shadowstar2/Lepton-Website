@@ -98,8 +98,8 @@ export function HomePage() {
       />
 
       {/* Hero */}
-      <section className="relative mx-auto max-w-5xl px-5 pb-16 pt-16 text-center sm:px-6 sm:pb-20 sm:pt-24">
-        <div className="mx-auto mb-6 flex justify-center">
+      <section className="relative mx-auto max-w-5xl px-5 pb-14 pt-12 text-center sm:px-6 sm:pb-16 sm:pt-16">
+        <div className="mx-auto mb-5 flex justify-center">
           <div className="relative">
             <div
               aria-hidden="true"
@@ -115,7 +115,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="mb-5 inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-card px-3 py-1 text-xs font-medium text-text-muted">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-card px-3 py-1 text-xs font-medium text-text-muted">
           <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
           <span className="font-mono text-text-primary">{LAUNCHER_VERSION}</span>
           <span className="text-text-dim">·</span>
@@ -126,11 +126,11 @@ export function HomePage() {
           Lepton Launcher
         </h1>
 
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
+        <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
           Ultra-lightweight Minecraft: Java Edition Fabric launcher built in Rust
         </p>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href={primaryPlatform.href}
             target="_blank"
@@ -152,9 +152,43 @@ export function HomePage() {
           </a>
         </div>
 
+        {/* Above-the-fold platform selector */}
+        <div
+          aria-label="Available platforms"
+          className="mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-2"
+        >
+          {PLATFORM_DOWNLOADS.map((platform) => {
+            const isPrimary = platform.id === primaryPlatform.id;
+            return (
+              <a
+                key={platform.id}
+                href={platform.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  isPrimary
+                    ? 'border-accent-cyan/50 bg-[#10202C] text-accent-cyan hover:border-accent-cyan'
+                    : 'border-border-subtle bg-card/90 text-text-muted hover:border-accent-cyan/60 hover:bg-hover hover:text-text-bright'
+                }`}
+              >
+                <PlatformIcon id={platform.id} className="h-3.5 w-3.5" />
+                <span>
+                  {platform.label}{' '}
+                  {platform.id === 'macos-arm64'
+                    ? 'Apple Silicon'
+                    : platform.id === 'macos-x64'
+                      ? 'Intel'
+                      : 'x64'}
+                </span>
+                <span className="font-mono text-[10px] text-text-dim">{platform.format}</span>
+              </a>
+            );
+          })}
+        </div>
+
         <p className="mt-4 text-xs text-text-dim">
           <a href="#downloads" className="text-text-muted transition-colors hover:text-text-bright hover:underline">
-            All platforms
+            Archive details
           </a>
           <span className="mx-1.5">·</span>
           <a
@@ -177,7 +211,7 @@ export function HomePage() {
         </p>
 
         {/* Compact Metrics Strip */}
-        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
           {METRICS.map((metric) => (
             <div
               key={metric.label}
