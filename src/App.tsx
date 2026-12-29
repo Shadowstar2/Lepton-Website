@@ -5,6 +5,7 @@ import { TermsPage } from './pages/TermsPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { BrandingPage } from './pages/BrandingPage';
 import { ChangelogPage } from './pages/ChangelogPage';
+import { BugReportsPage } from './pages/BugReportsPage';
 
 export function App() {
   return (
@@ -15,6 +16,7 @@ export function App() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
+          <Route path="/bugs" element={<BugReportsPage />} />
           <Route path="/branding" element={<BrandingPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

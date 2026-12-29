@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ExternalLink, Menu, X } from 'lucide-react';
+import { Bug, ExternalLink, Menu, X } from 'lucide-react';
 import {
   BUG_REPORT_FORM_URL,
   BUG_REPORT_GITHUB_URL,
@@ -19,6 +19,7 @@ const NAV_ITEMS = [
 const PAGE_TITLES: Record<string, string> = {
   '/': 'Lepton Launcher — Ultra-lightweight Minecraft Fabric Launcher',
   '/changelog': 'Changelog — Lepton Launcher',
+  '/bugs': 'Report a Bug — Lepton Launcher',
   '/terms': 'Terms of Service — Lepton Launcher',
   '/privacy': 'Privacy Policy — Lepton Launcher',
   '/branding': 'Branding & Assets — Lepton Launcher',
@@ -60,7 +61,7 @@ export function Layout() {
             <span className="text-[15px] font-semibold tracking-tight">Lepton Launcher</span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 sm:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -78,11 +79,24 @@ export function Layout() {
               </NavLink>
             ))}
             <span className="mx-2 h-4 w-px bg-border-subtle" aria-hidden="true" />
+            <NavLink
+              to="/bugs"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'border-accent-cyan bg-[#10202C] text-accent-cyan'
+                    : 'border-border-subtle bg-row text-text-muted hover:border-accent-cyan/60 hover:bg-hover hover:text-text-bright'
+                }`
+              }
+            >
+              <Bug className="h-3.5 w-3.5" />
+              Report a Bug
+            </NavLink>
             <a
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border-button bg-hover px-3 py-1.5 text-sm font-medium text-text-primary transition-colors hover:border-accent-cyan hover:bg-btn-hover hover:text-text-bright"
+              className="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-border-button bg-hover px-3 py-1.5 text-sm font-medium text-text-primary transition-colors hover:border-accent-cyan hover:bg-btn-hover hover:text-text-bright"
             >
               <GitHubIcon className="h-4 w-4" />
               GitHub
@@ -94,7 +108,7 @@ export function Layout() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
-            className="inline-flex items-center justify-center rounded-lg border border-border-button bg-hover p-2 text-text-primary transition-colors hover:border-accent-cyan hover:text-text-bright sm:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-border-button bg-hover p-2 text-text-primary transition-colors hover:border-accent-cyan hover:text-text-bright md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -103,7 +117,7 @@ export function Layout() {
         {menuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-border-subtle bg-sidebar px-5 py-3 sm:hidden"
+            className="border-t border-border-subtle bg-sidebar px-5 py-3 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -122,6 +136,19 @@ export function Layout() {
                   {item.label}
                 </NavLink>
               ))}
+              <NavLink
+                to="/bugs"
+                className={({ isActive }) =>
+                  `mt-1 inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium ${
+                    isActive
+                      ? 'border-accent-cyan bg-[#10202C] text-accent-cyan'
+                      : 'border-border-subtle bg-row text-text-primary'
+                  }`
+                }
+              >
+                <Bug className="h-4 w-4" />
+                Report a Bug
+              </NavLink>
               <a
                 href={REPO_URL}
                 target="_blank"
@@ -202,6 +229,9 @@ export function Layout() {
               </div>
               <div className="flex flex-col gap-2">
                 <span className="font-semibold uppercase tracking-wider text-text-dim">Support</span>
+                <Link to="/bugs" className="text-text-muted transition-colors hover:text-accent-cyan">
+                  Bug Reports
+                </Link>
                 <a
                   href={BUG_REPORT_GITHUB_URL}
                   target="_blank"
