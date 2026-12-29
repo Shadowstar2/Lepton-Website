@@ -8,7 +8,7 @@ export const APPID_REVIEW_URL = 'https://aka.ms/mce-reviewappid';
 
 export const ENTRA_CLIENT_ID = '1ddd72bd-4e17-44cc-b5e2-c7e4a56c70e6';
 export const LAUNCHER_VERSION = 'v1.0.0';
-export const EFFECTIVE_DATE = 'December 2026';
+export const EFFECTIVE_DATE = 'December 29, 2026';
 
 export interface CuratedMod {
   slug: string;

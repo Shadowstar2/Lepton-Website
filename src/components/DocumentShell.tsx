@@ -7,10 +7,17 @@ interface DocumentShellProps {
   badge: string;
   title: string;
   summary: string;
+  dateLabel?: string;
   children: ReactNode;
 }
 
-export function DocumentShell({ badge, title, summary, children }: DocumentShellProps) {
+export function DocumentShell({
+  badge,
+  title,
+  summary,
+  dateLabel = `Last updated: ${EFFECTIVE_DATE}`,
+  children,
+}: DocumentShellProps) {
   return (
     <div className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
       <Link
@@ -29,7 +36,7 @@ export function DocumentShell({ badge, title, summary, children }: DocumentShell
           {title}
         </h1>
         <p className="mt-3 text-base leading-relaxed text-text-muted">{summary}</p>
-        <p className="mt-4 font-mono text-xs text-text-dim">Last updated: {EFFECTIVE_DATE}</p>
+        <p className="mt-4 font-mono text-xs text-text-dim">{dateLabel}</p>
       </header>
 
       <div className="space-y-6">{children}</div>
