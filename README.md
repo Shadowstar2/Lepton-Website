@@ -25,6 +25,7 @@ npm run preview
 ## Routes
 
 - `/` — Home, download link (GitHub Releases), feature highlights, curated Modrinth stack
+- `/changelog` — Release history and milestone updates
 - `/terms` — Terms of Service (suitable for Microsoft Entra Branding & properties)
 - `/privacy` — Privacy Policy (direct official Microsoft OAuth 2.0, zero telemetry/credential collection)
 - `/branding` — Branding & Assets policy (`assets/LICENSE` exception summary)

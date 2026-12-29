@@ -5,6 +5,7 @@ import { RELEASES_LATEST_URL, REPO_URL } from '../constants';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
+  { to: '/changelog', label: 'Changelog' },
   { to: '/terms', label: 'Terms' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/branding', label: 'Branding' },
@@ -12,6 +13,7 @@ const NAV_ITEMS = [
 
 const PAGE_TITLES: Record<string, string> = {
   '/': 'Lepton Launcher — Ultra-lightweight Minecraft Fabric Launcher',
+  '/changelog': 'Changelog — Lepton Launcher',
   '/terms': 'Terms of Service — Lepton Launcher',
   '/privacy': 'Privacy Policy — Lepton Launcher',
   '/branding': 'Branding & Assets — Lepton Launcher',
@@ -178,6 +180,12 @@ export function Layout() {
                 >
                   GitHub Releases
                 </a>
+                <Link
+                  to="/changelog"
+                  className="text-text-muted transition-colors hover:text-accent-cyan"
+                >
+                  Changelog
+                </Link>
                 <a
                   href={REPO_URL}
                   target="_blank"
@@ -191,7 +199,7 @@ export function Layout() {
           </div>
 
           <div className="mt-8 flex flex-col gap-2 border-t border-border-subtle pt-6 text-xs text-text-dim sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Shadowstar2 / Shadow Software. Source code MIT-licensed.</p>
+            <p>© 2026 Shadow Software. Source code MIT-licensed.</p>
             <p>Name, logos, icons &amp; official Entra Client ID: All Rights Reserved.</p>
           </div>
         </div>
